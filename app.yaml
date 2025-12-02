@@ -1,0 +1,10 @@
+# runtime: nodejs20
+# instance_class: F4
+# automatic_scaling:
+#   max_instances: 2
+
+runtime: nodejs20
+instance_class: F4
+automatic_scaling:
+  min_instances: 0   # scale to zero when idle
+  max_instances: 3 

@@ -4,92 +4,210 @@
   <meta charset="UTF-8">
   <title>Comment Fetcher</title>
   <style>
-    body { font-family: Arial; padding: 20px; background: beige; }
-    textarea { width: 100%; height: 150px;max-width: 700px; margin: 0 auto; border: 4px dotted blue; }
-    button {     margin-top: 25px;
-    font-size: 15px;
-    font-family: sans-serif;
-    text-transform: uppercase;
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Limerick Serial", Geneva, sans-serif;
+      background: #f8f9fa;
+      color: #333;
     }
-    .fetchbtn
-    {
-      background: #ffea0e;
-      padding: 15px 40px;
-      border-radius: 30px;
-      border: 2px solid #8e8eaa; 
-      transition: all 300ms ease-in-out;
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 0;
     }
-    .fetchbtn:hover{
-      background:#8e8eaa;  
-      color:#fff;
-      border-color:#ffea0e;
+
+    .container {
+      width: 95%;
+      max-width: 1200px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 40px 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
     }
-    .clearbtn
-    {
-          background: #49654fb5;
-        transition: all 300ms ease-in-out;
-        padding: 15px 40px;
-        border-radius: 30px;
-        border: 2px solid #49654fb5;
-        margin-left: 15px;
-        color: #fff;
-    }
-    .clearbtn:hover{
-      background: #fdd1c9; 
-      color:#000;
-      border-color:#8e8eaa;
-    }
-    .mod-task
-    {
+
+    h1 {
+      font-size: 36px;
+      color: #009ed8;
       text-align: center;
     }
-    table { width: 100%; margin-top: 50px; border-collapse: collapse; }
-    th, td { border: 1px solid #c4baba; padding: 8px; }
-    td{
-         background: #f5f4f4de;
-    color: #6c4f4f;
-    font-size: 15px;
+
+    h2 {
+      font-size: 24px;
+      color: #222;
+      text-align: center;
     }
-    th{
-         background: #818720;
-    padding: 20px;
-    color: #fff;
-    font-family: system-ui;
-    font-size: 16px;
+
+    textarea {
+      width: 97%;
+      height: 150px;
+      min-height: 180px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      font-family: "Limerick Serial", Geneva, sans-serif;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      resize: none;
     }
-    h1{
-    color: blue;
-    font-family: cursive;
-    font-size: 40px;
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
     }
-    h2{
-          font-family: math;
+
+    .cta-btn {
+      background: #009ed8;
+      color: #fff;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
     }
-    #results {
+
+    .cta-btn:hover {
+      background: #007bb5;
+      transform: translateY(-3px);
+    }
+
+    .clearbtn {
+      background: #f5f5f5;
+      color: #009ed8;
+      border: 2px solid #009ed8;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .clearbtn:hover {
+      background: #009ed8;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    #warning, #time-taken, #progress {
+      font-size: 14px;
+      text-align: center;
+    }
+
+    #loading { color: #009ed8; text-align: center; font-size: 15px;}
+    #warning { color: red; }
+    #time-taken { color: green; }
+    #progress { color: blue; font-weight: bold; margin: 10px 0; display: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
       display: none;
     }
-    
+
+    #results {
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    #results th, #results td {
+      word-wrap: break-word;
+      vertical-align: top;
+    }
+
+    #results th:nth-child(1),
+    #results td:nth-child(1) {
+      width: 32%;
+    }
+
+    #results th:nth-child(2),
+    #results td:nth-child(2) {
+      width: 53%;
+    }
+
+    #results th:nth-child(3),
+    #results td:nth-child(3) {
+      width: 15%;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    th {
+      background: #009ed8;
+      color: #fff;
+    }
+
+    td {
+      background: #fafafa;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      textarea { height: 120px; }
+      .cta-btn, .clearbtn { padding: 12px 25px; font-size: 14px; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 20px; }
+    }
   </style>
 </head>
 <body>
-  <!-- <video autoplay muted loop id="bg-video">
-    <source src="public/videos/bg2.mp4" type="video/mp4">
-  </video> -->
-  <section class="mod-task">
-    <h1>Comment Moderation PO</h1>
-    <h2>Enter the URLs you wish to test!</h2>
-    <textarea id="urls" placeholder="Enter URLs, one per line"></textarea>
-    <br>
-    <button class="fetchbtn" onclick="fetchComments()">Fetch</button>
-    <button class="clearbtn " onclick="clearData()">Clear</button>
-  </section>
+
+<div class="container">
+  <h1>Comment Moderation for PEOPLE!</h1>
+  <h2>Enter up to 50 URLs one per line to analyze comments instantly</h2>
+
+  <textarea id="urls" placeholder="Enter up to 50 URLs"></textarea>
+
+  <div class="buttons">
+    <button class="cta-btn" onclick="fetchComments()">Analyze!</button>
+    <button class="clearbtn" onclick="clearData()">Reset</button>
+  </div>
+
+  <div id="loading" style="display:none;">⏳ Checking for comments in the article(s)...</div>
+  <div id="progress"></div>
+  <div id="warning" style="display:none;"></div>
+  <div id="time-taken" style="display:none;"></div>
+
   <table id="results">
     <thead>
-      <tr><th>URL</th><th>Comment</th><th>Classification</th></tr>
+      <tr>
+        <th>URL</th>
+        <th>Comment</th>
+        <th>Classification</th>
+      </tr>
     </thead>
     <tbody></tbody>
   </table>
+  
+  <!-- ✅ NEW BUTTONS FOR PDF EXPORT -->
+  <div id="pdfButtons" class="buttons" style="justify-content:center;display:none;">
+    <button id="toggleHideBtn" class="cta-btn" style="display:none;" onclick="toggleHiddenRows()">
+      Hide No Comments / 404
+    </button>
+    <!-- <button class="cta-btn" onclick="exportPDF('view')">📄 View PDF</button> -->
+    <button class="cta-btn" onclick="exportPDF('download')">⬇️ Download PDF</button>
+    <button class="cta-btn" onclick="exportCSV()">⬇️ Download CSV</button>
+  </div>
 
-  <script src="public/script.js"></script>
+</div>
+
+<script src="public/script.js"></script>
 </body>
 </html>

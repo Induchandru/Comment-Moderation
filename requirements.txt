@@ -1,0 +1,7 @@
+comment_fetcher@1.0.0 /Users/ichandra/Desktop/comment_fetcher
+├── cors@2.8.5
+├── express@5.1.0
+├── json2csv@6.0.0-alpha.2
+├── node-fetch@2.7.0
+├── pdfkit@0.17.2
+└── puppeteer@24.18.0
